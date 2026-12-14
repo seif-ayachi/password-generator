@@ -1,13 +1,9 @@
-
-
+import random
 s1 = []
-
 
 s2 = []
 
-
-
-special = "!@#$%^&*()-_=+[];:,.<>?/"
+special = "!@#$%^&*()-_=+[];:,.?/"
 
 
 numbers = "0123456789"
@@ -15,7 +11,7 @@ numbers = "0123456789"
 
 s3 = list(special)
 
-s4 = list(special)
+s4 = list(numbers)
 
 
 for i in range (26):
@@ -27,12 +23,16 @@ for i in range (26):
     s2.append(chr(i+97));
 
 
+carac = s1 + s2 + s3 + s4
 
-    
-print(s1)
+n= int(input("lenght(12-16):")) 
 
+while not (12<=n<=16):
+    n= int(input("lenght(12-16):")) 
 
-print(s2)
+password = ""
 
+for i in range (n):
+    password+=random.choice(carac)
 
-print(s3)
+print(password)
