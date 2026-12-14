@@ -1,47 +1,135 @@
 import secrets
-s1 = []
+import sys 
 
-s2 = []
+from PySide6.QtCore import Qt
 
-special = "!@#$%^&*()-_=+[];:,.?/"
-
-
-numbers = "0123456789"
-   
-
-s3 = list(special)
-
-s4 = list(numbers)
+from PySide6.QtWidgets import(
+    QApplication, QMainWindow,
+    QLabel, QPushButton,
+    QLineEdit, QVBoxLayout, QWidget,QMenu,QHBoxLayout
+)
 
 
-for i in range (26):
-
-    
-    s1.append(chr(i+65));
 
 
-    s2.append(chr(i+97));
+class Window(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("password generator")
+        self.resize(400,400)
+        self.button = QPushButton("generate a button")
+        
+        self.input = QLineEdit()
+        
+
+        self.main_widget = QWidget()
+
+        self.setCentralWidget(self.main_widget)
+
+        self.layout1 = QHBoxLayout()
+        self.layout2 = QVBoxLayout()
 
 
-carac = s1 + s2 + s3 + s4
+        msg = QLabel("input passwor lenght")
 
-password=[]
+        self.output = QLabel("halloo")
 
-password.append(secrets.choice(s1))
-password.append(secrets.choice(s2))
-password.append(secrets.choice(s3))
-password.append(secrets.choice(s4))
+        self.layout1.addWidget(msg)
+        self.layout1.addWidget(self.input)
+
+        self.layout2.addLayout(self.layout1)
+
+        self.layout2.addWidget(self.button)
+        self.layout2.addWidget(self.output)
+
+        self.main_widget.setLayout(self.layout2)
+
+        self.button.clicked.connect(self.generate)
 
 
-n= int(input("lenght(12-16):")) 
+        self.setStyleSheet("""
+            QMainWindow {
+                background-color: #111827;
+                color:white;
+            }
+            QLabel{color:white;
+            }
 
-while not (12<=n<=16):
-    n= int(input("lenght(12-16):")) 
+        """)
+
+    def generate(self):
+         try:
+            n= int(self.input.text())
+                 
+            if not (12<=n<=16):
+                self.output.setText("lenght (12-16)")
+                return
+
+            password=passwordgenerator(n)
+
+            self.output.setText(password)
+            
+        
+         except ValueError:
+             self.output.setText("numbers only")
+                 
+                 
+                 
+
+        
 
 
-for i in range (n-4):
-    password.append(secrets.choice(carac))
-secrets.SystemRandom().shuffle(password)
-password="".join(password)
 
-print(password)
+
+def passwordgenerator(n):
+     s1 = []
+     
+     s2 = []
+     
+     special = "!@#$%^&*()-_=+[];:,.?/"
+     
+     
+     numbers = "0123456789"
+        
+     
+     s3 = list(special)
+     
+     s4 = list(numbers)
+     
+     
+     for i in range (26):
+     
+         
+         s1.append(chr(i+65));
+     
+     
+         s2.append(chr(i+97));
+     
+     
+     carac = s1 + s2 + s3 + s4
+     
+     password=[]
+     
+     password.append(secrets.choice(s1))
+     password.append(secrets.choice(s2))
+     password.append(secrets.choice(s3))
+     password.append(secrets.choice(s4))
+     
+     
+     
+     
+     for i in range (n-4):
+         password.append(secrets.choice(carac))
+     secrets.SystemRandom().shuffle(password)
+     password="".join(password)
+     return password
+
+
+
+
+app = QApplication(sys.argv)
+
+window = Window()
+window.show()
+
+app.exec()
