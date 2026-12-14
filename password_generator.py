@@ -1,4 +1,4 @@
-import random
+import secrets
 s1 = []
 
 s2 = []
@@ -25,14 +25,23 @@ for i in range (26):
 
 carac = s1 + s2 + s3 + s4
 
+password=[]
+
+password.append(secrets.choice(s1))
+password.append(secrets.choice(s2))
+password.append(secrets.choice(s3))
+password.append(secrets.choice(s4))
+
+
 n= int(input("lenght(12-16):")) 
 
 while not (12<=n<=16):
     n= int(input("lenght(12-16):")) 
 
-password = ""
 
-for i in range (n):
-    password+=random.choice(carac)
+for i in range (n-4):
+    password.append(secrets.choice(carac))
+secrets.SystemRandom().shuffle(password)
+password="".join(password)
 
 print(password)
